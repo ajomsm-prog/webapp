@@ -1,0 +1,19 @@
+{
+  "name": "lumio-learning",
+  "version": "1.0.0",
+  "description": "Gamified learning platform for anything with Lumio the Golden Pheasant mascot.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "education",
+    "gamification",
+    "learning",
+    "ai",
+    "finance",
+    "cooking"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

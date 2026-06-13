@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumio — Gamified Learning for Anything</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Master Artificial Intelligence, Finance, Cooking, Languages and more with Lumio, the ultimate gamified learning companion featuring Lumio the Golden Pheasant mascot!">
+  <meta name="keywords" content="Lumio, gamification, learn, Duolingo, Artificial Intelligence, Finance, Cooking, French, education, mascot">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/mascot.css">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- Sidebar Navigation (Desktop Navigation) -->
+    <aside class="sidebar">
+      <a href="#learn" class="logo-container">
+        <div class="logo-text">
+          <i class="fa-solid fa-feather-pointed" style="color: var(--color-primary); margin-right: 4px;"></i>Lumi<span>o</span>
+        </div>
+      </a>
+      
+      <nav class="nav-links">
+        <li class="nav-item active">
+          <a data-route="learn">
+            <i class="fa-solid fa-house"></i>
+            <span>Learn</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a data-route="leaderboard">
+            <i class="fa-solid fa-ranking-star"></i>
+            <span>League</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a data-route="achievements">
+            <i class="fa-solid fa-award"></i>
+            <span>Badges</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a data-route="shop">
+            <i class="fa-solid fa-store"></i>
+            <span>Shop</span>
+          </a>
+        </li>
+      </nav>
+
+      <!-- Sidebar Footer (Theme, Volume, Reset) -->
+      <div class="sidebar-footer">
+        <!-- Sound Controls -->
+        <button id="sound-toggle" class="action-btn btn-primary" style="padding: 10px; font-size: 14px; box-shadow: var(--shadow-flat); display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <i class="fa-solid fa-volume-high"></i> Mute Tones
+        </button>
+
+        <!-- Dark/Light Theme Switcher -->
+        <div class="theme-switch-wrapper">
+          <span class="theme-switch-label">Dark Theme</span>
+          <label class="theme-switch" for="theme-checkbox">
+            <input type="checkbox" id="theme-checkbox" />
+            <div class="slider"></div>
+          </label>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="reset-progress-btn" class="action-btn" style="background-color: transparent; border: 2px solid var(--color-border); color: var(--color-text-muted); font-size: 11px; padding: 8px 12px; cursor: pointer; text-transform: uppercase; font-weight: 700; width: 100%;">
+          Reset Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel Wrapper -->
+    <main class="main-wrapper">
+      <div class="content-area">
+        
+        <!-- Header Statistics Top Bar -->
+        <header class="stats-header">
+          <div class="stat-badge xp" title="Experience Points">
+            <i class="fa-solid fa-bolt"></i> <span id="header-xp">0</span>
+          </div>
+          <div class="stat-badge streak" title="Daily Streak">
+            <i class="fa-solid fa-fire"></i> <span id="header-streak">3</span>
+          </div>
+          <div class="stat-badge gems" title="Lumi Gems">
+            <i class="fa-solid fa-gem"></i> <span id="header-gems">50</span>
+          </div>
+          <div class="stat-badge hearts" id="header-hearts" title="Hearts (Lives)">
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </header>
+
+        <!-- ROUTER OUTLETS (Pages) -->
+
+        <!-- 1. Learn/Syllabus Page -->
+        <section id="learn-view" class="router-view active">
+          <!-- Mascot Spot -->
+          <div class="dashboard-mascot-spot">
+            <div class="mascot-image-wrapper">
+              <img id="dashboard-mascot" class="mascot-img bobbing" src="assets/lumio_standard.png" alt="Lumio the Golden Pheasant">
+            </div>
+            <div class="dashboard-mascot-info">
+              <h3>Lumio the Pheasant</h3>
+              <div class="speech-bubble" style="box-shadow: none;">
+                <p class="speech-text" id="dashboard-speech-text">Welcome to Lumio! Pick a course below and start earning XP!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Courses Selection -->
+          <h2 class="section-title" style="font-family: var(--font-heading); margin-bottom: 8px;">Learn Anything</h2>
+          <p style="color: var(--color-text-muted); font-size: 15px; margin-bottom: 24px;">Select a course topic to update your learning path tree:</p>
+          <div class="courses-grid" id="courses-list">
+            <!-- Dynamic course cards injected here -->
+          </div>
+
+          <hr style="margin: 40px 0; border: none; border-top: 2px solid var(--color-border);" />
+
+          <!-- Learning Path (Winding Tree) -->
+          <h2 class="section-title" style="font-family: var(--font-heading); text-align: center; margin-bottom: 16px;">Your Learning Path</h2>
+          <div class="path-container" id="learning-path">
+            <!-- Dynamic lesson nodes injected here -->
+          </div>
+        </section>
+
+        <!-- 2. Leaderboard Page -->
+        <section id="leaderboard-view" class="router-view">
+          <div class="leaderboard-container">
+            <div class="leaderboard-banner">
+              <h2>Golden Pheasant League</h2>
+              <p>Top learners compete weekly. Complete lessons to rank higher!</p>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-list">
+              <!-- Dynamic ranking list injected here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Achievements Page -->
+        <section id="achievements-view" class="router-view">
+          <h2 class="section-title" style="font-family: var(--font-heading); margin-bottom: 8px;">Earn Badges</h2>
+          <p style="color: var(--color-text-muted); font-size: 15px; margin-bottom: 24px;">Your learning achievements and badges:</p>
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Dynamic achievements injected here -->
+          </div>
+        </section>
+
+        <!-- 4. Shop Page -->
+        <section id="shop-view" class="router-view">
+          <h2 class="section-title" style="font-family: var(--font-heading); margin-bottom: 8px;">Lumio Shop</h2>
+          <p style="color: var(--color-text-muted); font-size: 15px; margin-bottom: 24px;">Spend gems earned in lessons to get outfits for Lumio or refill hearts:</p>
+          <div class="shop-grid" id="shop-grid">
+            <!-- Dynamic shop items injected here -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Fullscreen Lesson Player Screen (Modal) -->
+  <div id="lesson-player">
+    <header class="lesson-header">
+      <button id="close-lesson" class="lesson-close" title="Quit Lesson">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="progress-container">
+        <div id="lesson-progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="lesson-hearts">
+        <i class="fa-solid fa-heart"></i>
+        <span id="lesson-heart-count">5</span>
+      </div>
+    </header>
+
+    <div class="lesson-body">
+      <div class="quiz-container" id="quiz-box">
+        <!-- Interactive question card (Dynamic selection, Match pairs, blanks) -->
+      </div>
+    </div>
+
+    <!-- Bottom verification and continues -->
+    <footer class="lesson-footer">
+      <button id="check-btn" class="action-btn btn-primary" disabled>CHECK</button>
+      
+      <!-- Result feed banners -->
+      <div id="result-banner" class="result-banner">
+        <div class="banner-content">
+          <div class="banner-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div>
+            <div id="banner-title" class="banner-title">Amazing job!</div>
+            <div id="banner-desc" class="banner-desc">This is correct.</div>
+          </div>
+        </div>
+        <button id="banner-continue-btn" class="action-btn banner-btn" onclick="app.handleLessonAction()">CONTINUE</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ES6 App Controller Loader -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

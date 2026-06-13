@@ -1,0 +1,163 @@
+/* Mascot Container */
+.mascot-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+  position: relative;
+  justify-content: center;
+}
+
+.mascot-image-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.mascot-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+/* Dynamic Costume Overlays if applicable, or image transitions */
+.mascot-img.bobbing {
+  animation: bounce-gentle 1s ease-in-out infinite;
+}
+
+.mascot-img.excited {
+  animation: celebrate 0.5s ease infinite;
+}
+
+/* Mascot Speech Bubble */
+.speech-bubble {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  max-width: 380px;
+  box-shadow: var(--shadow-glass);
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-surface);
+  border-left: 2px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
+  z-index: 1;
+}
+
+.speech-text {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+/* Specific animations for mascot reactions */
+@keyframes celebrate {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  25% { transform: translateY(-12px) scale(1.05) rotate(-3deg); }
+  75% { transform: translateY(-12px) scale(1.05) rotate(3deg); }
+}
+
+@keyframes cry {
+  0%, 100% { transform: scale(1) translateX(0); }
+  20%, 60% { transform: scale(0.95) translateX(-2px); }
+  40%, 80% { transform: scale(0.95) translateX(2px); }
+}
+
+.mascot-img.crying {
+  animation: cry 0.8s ease-in-out infinite;
+}
+
+/* Lesson mascot panel layout */
+.lesson-mascot-panel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.lesson-mascot-panel .mascot-image-wrapper {
+  width: 140px;
+  height: 140px;
+}
+
+.lesson-mascot-panel .speech-bubble {
+  max-width: 100%;
+  flex-grow: 1;
+}
+
+/* Large dashboard mascot spot */
+.dashboard-mascot-spot {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-glass);
+}
+
+.dashboard-mascot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-mascot-info h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.dashboard-mascot-info p {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Make sure the speech bubble arrow flips for top-placed layouts on small screens */
+@media (max-width: 768px) {
+  .mascot-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .speech-bubble::before {
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%) rotate(45deg);
+    border-left: 2px solid var(--color-border);
+    border-top: 2px solid var(--color-border);
+    border-bottom: none;
+  }
+  .lesson-mascot-panel {
+    flex-direction: column;
+    text-align: center;
+  }
+  .dashboard-mascot-spot {
+    flex-direction: column;
+    padding: 24px;
+  }
+}

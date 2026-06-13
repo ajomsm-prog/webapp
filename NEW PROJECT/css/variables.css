@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Font Families */
+  --font-heading: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Mascot-Inspired Harmonious Color Palette (Default Light Mode) */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  
+  /* Brand Colors (Lumio Golden Pheasant theme) */
+  --color-primary: #f5a623;        /* Golden Crest Yellow */
+  --color-primary-hover: #e09210;
+  --color-primary-dark: #b87100;
+  --color-primary-light: #fef3c7;
+
+  --color-secondary: #d0021b;      /* Crimson Red Chest */
+  --color-secondary-hover: #b00114;
+  --color-secondary-dark: #8b0000;
+  
+  --color-teal: #00a896;           /* Accent Teal Blue */
+  --color-teal-light: #e6f7f5;
+  --color-teal-dark: #008778;
+
+  --color-purple: #8b5cf6;         /* Gem/Purple accent */
+  --color-purple-light: #f3e8ff;
+
+  --color-xp: #ff9f1c;
+  --color-streak: #ff6b6b;
+  --color-heart: #ff4d6d;
+  --color-gem: #06d6a0;
+
+  /* Card and UI shadows (Duolingo 3D button effect) */
+  --shadow-flat: 0 2px 0 0 var(--color-border);
+  --shadow-3d-primary: 0 4px 0 0 var(--color-primary-dark);
+  --shadow-3d-secondary: 0 4px 0 0 var(--color-secondary-dark);
+  --shadow-3d-teal: 0 4px 0 0 var(--color-teal-dark);
+  --shadow-3d-neutral: 0 4px 0 0 var(--color-border);
+  --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-round: 9999px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  /* Sleek Dark Mode variables */
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-hover: #334155;
+  --color-border: #334155;
+  --color-border-hover: #475569;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+
+  --color-primary-light: #2d2a1d;
+  --color-teal-light: #162c2a;
+  --color-purple-light: #251e3b;
+
+  --shadow-flat: 0 2px 0 0 var(--color-border);
+  --shadow-3d-neutral: 0 4px 0 0 #0f172a;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Animations system */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
